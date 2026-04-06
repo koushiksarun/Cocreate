@@ -1,0 +1,90 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id               String          @id @default(cuid())
+  email            String          @unique
+  role             String          @default("FOUNDER")
+  startups         Startup[]
+  claimedContracts MicroContract[] @relation("ClaimedContracts")
+}
+
+model Startup {
+  id                   String        @id @default(cuid())
+  name                 String
+  description          String        @default("")
+  logo                 String        @default("")
+  industry             String
+  type                 String        @default("SaaS")
+  size                 String        @default("Single Founder")
+  fundingStage         String        @default("Bootstrapped")
+  seekingInvestment    Boolean       @default(false)
+  verifiedBy           String        @default("")
+  isPitchingTonight    Boolean       @default(false)
+  votes                Int           @default(0)
+  followers            Int           @default(0)
+  paymentVerified      Boolean       @default(false)
+  totalSpent           Float         @default(0)
+  rating               Float?
+  partnershipInterests String?
+  partnershipOffers    String?
+  team                 String?
+  githubRepo           String?       @unique
+  ownerId              String
+  owner                User          @relation(fields: [ownerId], references: [id])
+  updates              AIUpdate[]
+  milestones           Milestone[]
+  lookingFor           Need[]
+  microContracts       MicroContract[]
+}
+
+model Milestone {
+  id        String   @id @default(cuid())
+  title     String
+  date      String
+  status    String   @default("roadmap")
+  startupId String
+  startup   Startup  @relation(fields: [startupId], references: [id])
+}
+
+model Need {
+  id           String   @id @default(cuid())
+  role         String
+  hours        String?
+  seniority    String?
+  compensation String?
+  startupId    String
+  startup      Startup  @relation(fields: [startupId], references: [id])
+}
+
+model MicroContract {
+  id               String   @id @default(cuid())
+  title            String
+  type             String   @default("Reputation")
+  reward           String
+  hoursToComplete  String
+  effortLevel      String
+  tags             String?
+  requiresResident Boolean  @default(false)
+  isNew            Boolean  @default(false)
+  startupId        String
+  startup          Startup  @relation(fields: [startupId], references: [id])
+  claimerId        String?
+  claimer          User?    @relation("ClaimedContracts", fields: [claimerId], references: [id])
+}
+
+model AIUpdate {
+  id        String   @id @default(cuid())
+  content   String
+  status    String   @default("DRAFT")
+  startupId String
+  startup   Startup  @relation(fields: [startupId], references: [id])
+  createdAt DateTime @default(now())
+}

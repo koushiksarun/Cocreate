@@ -1,0 +1,39 @@
+{
+  "name": "cocreate",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "set DATABASE_URL=&& next dev",
+    "build": "prisma generate && next build",
+    "start": "set DATABASE_URL=&& next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "prisma": {
+    "seed": "ts-node --compiler-options {\"module\":\"CommonJS\"} prisma/seed.ts"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "@prisma/client": "^5.15.0",
+    "@prisma/extension-accelerate": "^3.0.1",
+    "@supabase/ssr": "^0.10.0",
+    "@supabase/supabase-js": "^2.101.1",
+    "lucide-react": "^0.418.0",
+    "next": "^16.2.2",
+    "next-auth": "^4.24.13",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@prisma/sdk": "^4.0.0",
+    "@tailwindcss/postcss": "^4.2.2",
+    "@types/node": "^20.14.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "autoprefixer": "^10.4.27",
+    "postcss": "^8.5.8",
+    "prisma": "^5.15.0",
+    "tailwindcss": "^3.4.4",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.0"
+  }
+}
